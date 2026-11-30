@@ -1556,6 +1556,7 @@
       "openInSession": "Abrir na sessão",
       "reviewNote": "Nota de revisão",
       "sendNotes": "Enviar notas",
+      "sendNotesLabel": "Enviar notas ao agente",
       "sendUnsentNotes": "Enviar notas não enviadas",
       "statusUnreadable": "Não foi possível ler o status deste host. Tentando novamente…",
       "terminal": "Terminal",
@@ -1617,7 +1618,8 @@
       "deletedLine": "Linha excluída",
       "deletedLineNumber": "Linha {{number}} excluída",
       "editNoteOnLine": "Editar nota na linha {{number}}",
-      "selectLine": "Selecionar linha {{number}}"
+      "selectLine": "Selecionar linha {{number}}",
+      "fileLine": "Linha {{number}}, {{text}}"
     },
     "dragReorderRow": {
       "dragToReorder": "Arraste para reordenar",
@@ -2465,10 +2467,13 @@
       "notUtf8": "Este arquivo não é texto UTF-8, por isso não pode ser salvo aqui",
       "cannotOverwrite": "O arquivo no disco não pode mais ser editado aqui",
       "tooLargeToSave": "Grande demais para salvar pelo celular",
-      "title": "Pré-visualização"
+      "title": "Pré-visualização",
+      "fileActions": "Mais ações do arquivo"
     },
     "filePreviewSourceText": {
-      "truncatedNote": "Pré-visualização truncada. Tamanho do arquivo: {{size}}."
+      "truncatedNote": "Pré-visualização truncada. Tamanho do arquivo: {{size}}.",
+      "lineNotLoaded": "A linha {{line}} não está na parte carregada. Mostrando o final.",
+      "linePastEnd": "A linha {{line}} está depois do fim do arquivo. Mostrando o final."
     },
     "markdownPreviewImage": {
       "expandFallback": "Expandir imagem",
@@ -2489,6 +2494,9 @@
       "discard": "Descartar",
       "restore": "Restaurar",
       "unsavedFrom": "Edições não salvas de {{time}}"
+    },
+    "filePreviewActions": {
+      "openInSession": "Abrir na sessão"
     }
   },
   "home": {
