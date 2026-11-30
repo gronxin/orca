@@ -2559,7 +2559,8 @@
       "unsavedFrom": "Несохранённые правки от {{time}}"
     },
     "filePreviewActions": {
-      "openInSession": "Открыть в сессии"
+      "openInSession": "Открыть в сессии",
+      "saveFirst": "Сначала сохраните изменения"
     }
   },
   "home": {
