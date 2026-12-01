@@ -1,3 +1,12 @@
+import type { AgentJournalSubmission } from '../../journal/agent-session-journal-types'
+
+export const DISPATCH_DOUBT_WRITE_OUTCOME_UNKNOWN = 'provider_write_outcome_unknown'
+
+export const isAdmissionOnlyUnknown = (submission: AgentJournalSubmission): boolean =>
+  submission.dispatchState === 'unknown' &&
+  submission.resolvedAt === null &&
+  submission.reason === DISPATCH_DOUBT_WRITE_OUTCOME_UNKNOWN
+
 export type AgentSessionProviderReceived =
   | { full: number[] }
   | { add?: number[]; remove?: number[] }

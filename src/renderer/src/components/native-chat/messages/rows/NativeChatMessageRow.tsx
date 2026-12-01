@@ -44,7 +44,7 @@ import {
 /** Unconfirmed sending status or a failed-delivery notice with an optional dismissal. */
 export type NativeChatDeliveryNotice =
   | {
-      sending: true
+      sending: boolean
       text?: never
       onDismiss?: never
       onEdit?: never

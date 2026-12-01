@@ -13,9 +13,11 @@ import { agentSessionWriteNotDoneParts } from '../../../../../../../shared/agent
 import { agentSessionWriteNoticeText } from '../../../messages/notices/agent-session-write-notice-text'
 import type { NativeChatDeliveryNotice } from '../../../messages/rows/NativeChatMessageRow'
 import type { StructuredAgentSessionPendingSend } from './structured-agent-session-pending-sends'
+import { isAdmissionOnlyUnknown } from '../../../../../../../shared/agent-session/view/live-read/agent-session-provider-received'
 
 /** One shared value, so a rebuilt map re-renders no row still sending. */
 const STRUCTURED_AGENT_SESSION_DELIVERY_SENDING: NativeChatDeliveryNotice = { sending: true }
+const PROVIDER_RECEIPT_ONLY: NativeChatDeliveryNotice = { sending: false }
 const NO_COMMANDS: ReadonlySet<string> = new Set()
 
 /** Show sending until host rows arrive and host-worded rejections afterward; settled uncertain input remains ordinary transcript content. */
@@ -46,6 +48,8 @@ export function structuredAgentSessionDeliveryNotices(args: {
     const id = agentJournalSubmissionKey(submission.clientMessageId)
     if (submission.dispatchState === 'pending') {
       notices.set(id, STRUCTURED_AGENT_SESSION_DELIVERY_SENDING)
+    } else if (isAdmissionOnlyUnknown(submission)) {
+      notices.set(id, PROVIDER_RECEIPT_ONLY)
     } else if (submission.dispatchState === 'rejected' && shown.has(id)) {
       // A failed start's words, unless its row carries them; other sentences quote their own.
       const fact = readWholeAgentSessionFailureFact(submission.rejection)

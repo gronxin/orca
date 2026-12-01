@@ -64,9 +64,7 @@ export function createReadOwner(
   }
   const apply = (action: StructuredAgentSessionAction): void => {
     const state = reduceStructuredAgentSession(snapshot.state, action, Date.now())
-    if (state.fence !== snapshot.state.fence || state.epoch !== snapshot.state.epoch) {
-      transport.receipts.clear()
-    }
+    const replaced = state.fence !== snapshot.state.fence || state.epoch !== snapshot.state.epoch
     if (
       state.submissions !== snapshot.state.submissions ||
       state.queuedMessages !== snapshot.state.queuedMessages
@@ -81,6 +79,9 @@ export function createReadOwner(
         !(action.event.type === 'batch' && action.event.hasNewer))
     if (state !== snapshot.state || current !== snapshot.current) {
       setSnapshot({ ...snapshot, state, current })
+    }
+    if (replaced) {
+      transport.receipts.clear()
     }
   }
   const markStale = (): void => {

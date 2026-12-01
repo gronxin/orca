@@ -1,4 +1,5 @@
 import type { AgentSessionSubscribeEvent } from '../../agent-session-wire'
+import { isAdmissionOnlyUnknown } from './agent-session-provider-received'
 import {
   actionablePromptIdsAfterStructuredAgentSessionBatch,
   hostWorkingAfterStructuredAgentSessionBatch,
@@ -149,7 +150,7 @@ export function createStructuredAgentSessionEventCoalescer(
     visibility
   }: StructuredAgentSessionCoalescing = {}
 ): {
-  push: (event: AgentSessionSubscribeEvent) => void
+  push: (event: AgentSessionSubscribeEvent, before?: () => void) => void
   flush: () => void
   dispose: () => void
   heldTerminal: (id: string) => boolean
@@ -189,20 +190,22 @@ export function createStructuredAgentSessionEventCoalescer(
   return {
     heldTerminal: (id) => {
       const submission = pending?.submissions.get(id)
-      return submission !== undefined && submission.dispatchState !== 'pending'
+      return !!submission && submission.dispatchState !== 'pending' && !isAdmissionOnlyUnknown(submission)
     },
-    push(event) {
+    push(event, before) {
       if (bypassCoalescing(event)) {
         if (awaitingTail && pending) {
           visibility?.heldDrawn?.()
         }
         flush()
+        before?.()
         emit(event)
         return
       }
       if (event.type !== 'batch') {
         return
       }
+      before?.()
       if (pending) {
         addToHeld(pending, event)
       } else {

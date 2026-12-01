@@ -6,11 +6,6 @@ import type { createAgentSessionCurrentRequestsReader } from '../../requests/age
 import type { createStructuredAgentSessionSubscribeAsks } from './structured-agent-session-subscribe-asks'
 import type { StructuredAgentSessionLiveReadCredit } from './command-detail-authority'
 
-export type ProviderReceivedFrame = Extract<
-  AgentSessionSubscribeEvent,
-  { type: 'snapshot' | 'batch' }
->
-
 type StructuredAgentSessionFrameState = {
   /** The open generation whose first frame has not arrived yet. */
   openingFrameGeneration: number
@@ -37,8 +32,7 @@ export function createStructuredAgentSessionFrameHandler(
     applyEvent: (event: AgentSessionSubscribeEvent, options?: { opensSubscription: true }) => void
     onHistoryReadInvalidated: () => void
     credit?: StructuredAgentSessionLiveReadCredit
-    providerReceived?: (event: ProviderReceivedFrame) => void
-    clearProviderReceived?: () => void
+    providerReceived?: (event: Extract<AgentSessionSubscribeEvent, { type: 'batch' }>) => void
   },
   frame: StructuredAgentSessionFrameState,
   {
@@ -74,17 +68,11 @@ export function createStructuredAgentSessionFrameHandler(
     ) {
       return
     }
-    const withHint = 'providerReceived' in received ? received : undefined
-    // Among batches carrying receipts, absence of hostNow marks a receipt-only frame.
-    if (withHint?.type === 'batch' && withHint.hostNow === undefined) {
+    if (received.type === 'batch' && received.providerReceived && received.hostNow === undefined) {
       if (frame.openingFrameGeneration === 0) {
-        args.providerReceived?.(withHint)
+        args.providerReceived?.(received)
       }
       return
-    }
-    if (withHint) {
-      const { providerReceived: _hint, ...ordinary } = withHint
-      received = ordinary
     }
     const { readTextAppends } = frame
     const event = readTextAppends ? readTextAppends(received) : received
@@ -104,7 +92,6 @@ export function createStructuredAgentSessionFrameHandler(
       if (!isCurrentOpenGeneration(eventOpenGeneration)) {
         return
       }
-      args.clearProviderReceived?.()
       frame.stateGeneration += 1
       args.onHistoryReadInvalidated()
       if (!isCurrentOpenGeneration(eventOpenGeneration)) {
@@ -124,18 +111,14 @@ export function createStructuredAgentSessionFrameHandler(
       coalescer.flush()
       if (isCurrentOpenGeneration(eventOpenGeneration)) {
         args.applyEvent(event, { opensSubscription: true })
-        if (withHint) {
-          args.providerReceived?.(withHint)
-        }
         requestReader.observe(event.currentRequests)
       }
       return
     }
     frame.shouldStopCoalescedEvent = captureHistoryReadGuard()
-    coalescer.push(event)
-    if (withHint) {
-      args.providerReceived?.(withHint)
-    }
+    coalescer.push(event, event.type === 'batch' && event.providerReceived
+      ? () => args.providerReceived?.(event)
+      : undefined)
     if (event.type !== 'end' && event.currentRequests?.sessionId === args.sessionId) {
       requestReader.observe(event.currentRequests)
     }

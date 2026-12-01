@@ -6,6 +6,7 @@ import type { RuntimeClientTarget } from '../../../../../../../shared/remote-run
 import type { StructuredAgentSessionAction } from '../../../../../../../shared/agent-session/view/live-read/structured-agent-session-reducer'
 import type { createReadOwnerCommandCredit } from './structured-agent-session-read-owner-command-credit'
 import { createStructuredAgentSessionReadHydrate } from './structured-agent-session-read-hydrate'
+import { admitsAgentSessionBatch } from '../../../../../../../shared/agent-session/view/live-read/structured-agent-session-batch-admission'
 import type { createStructuredAgentSessionPRLinkObserver } from './structured-agent-session-pr-link-observer'
 import type {
   StructuredAgentSessionReadEffects,
@@ -64,10 +65,10 @@ export function createReadOwnerTransport(
       replyText: getReplyText(),
       clearProviderReceived: receipts.clear,
       providerReceived: (event) => {
-        const { epoch, fence } = getSnapshot().state
-        const frameEpoch = event.type === 'batch' ? event.batch.cursor.epoch : event.page.epoch
-        if (event.sessionId === sessionId && event.fence === fence && frameEpoch === epoch) {
-          receipts.apply(event.providerReceived)
+        const state = getSnapshot().state
+        if (event.sessionId === sessionId && event.fence === state.fence &&
+          admitsAgentSessionBatch(state, event.batch.cursor)) {
+          receipts.apply(event.providerReceived, event.hostNow === undefined ? 'live' : 'ordinary')
         }
       },
       subscribeRetryNow: effects.subscribeRetryNow,
@@ -76,6 +77,13 @@ export function createReadOwnerTransport(
         const lostCommands =
           getSnapshot().state.commands != null && 'commands' in event && event.commands === null
         apply({ type: 'event', event, ...options })
+        if (event.type === 'reset') {
+          receipts.clear()
+        } else if (event.type === 'snapshot' && event.sessionId === sessionId) {
+          receipts.apply(event.providerReceived, 'snapshot')
+        } else {
+          receipts.settle()
+        }
         if (
           event.type !== 'end' &&
           (event.commandsChanged || options?.opensSubscription || lostCommands)

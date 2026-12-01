@@ -1,3 +1,5 @@
+import { DISPATCH_DOUBT_WRITE_OUTCOME_UNKNOWN } from '../../../../shared/agent-session/view/live-read/agent-session-provider-received'
+
 // Unknown delivery never authorizes redelivery under the same ID; only a new user send rotates it.
 // Process facts end acknowledgement waits; elapsed time alone proves neither delivery nor rejection.
 
@@ -11,8 +13,6 @@ export const DISPATCH_DOUBT_PERSISTENCE_FAILED = 'dispatch_result_persistence_fa
 export const DISPATCH_DOUBT_PROVIDER_IDLE = 'provider_idle_before_acknowledgement'
 
 export const DISPATCH_DOUBT_PROVIDER_ENDED_UNANSWERED = 'provider_ended_before_acknowledgement'
-
-export const DISPATCH_DOUBT_WRITE_OUTCOME_UNKNOWN = 'provider_write_outcome_unknown'
 
 export function dispatchWriteOutcomeUnknownReason(error: unknown): string {
   const detail = error instanceof Error ? error.message : String(error)

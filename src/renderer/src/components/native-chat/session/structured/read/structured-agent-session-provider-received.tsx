@@ -11,12 +11,14 @@ export function createStructuredProviderReceipts(
   restate: () => void
 ) {
   const listeners = new Map<number, Set<() => void>>()
+  const removals = new Set<number>()
   let facts = new Set<number>()
   let attached = 0
   let cap = 0
   let agent: string | undefined
   const notify = (key: number) => listeners.get(key)?.forEach((listener) => listener())
   const clear = () => {
+    removals.clear()
     const prior = facts
     facts = new Set()
     prior.forEach(notify)
@@ -39,28 +41,37 @@ export function createStructuredProviderReceipts(
       }
     },
     clear,
-    apply(hint: AgentSessionProviderReceived | undefined) {
+    settle() {
+      removals.forEach((key) => facts.delete(key) && notify(key))
+      removals.clear()
+    },
+    apply(hint: AgentSessionProviderReceived | undefined, source: 'ordinary' | 'snapshot' | 'live' = 'live') {
       if (!attached || !hint || !validProviderReceived(hint, cap)) {
         return
       }
-      const prior = facts
-      if ('full' in hint) {
+      if ('full' in hint && source === 'snapshot') {
+        const prior = facts
         facts = new Set(hint.full)
         prior.forEach((key) => !facts.has(key) && notify(key))
         facts.forEach((key) => !prior.has(key) && notify(key))
-      } else {
-        hint.remove?.forEach((key) => facts.delete(key) && notify(key))
-        hint.add?.forEach((key) => {
-          if (facts.size < cap && !facts.has(key)) {
-            facts.add(key)
-            notify(key)
-          }
-        })
+        return
       }
+      if (!('full' in hint) && source === 'ordinary') {
+        hint.remove?.forEach((key) => facts.has(key) && removals.add(key))
+      }
+      // A restatement can observe a settlement the transcript has yet to apply.
+      const additions = 'full' in hint ? hint.full : hint.add
+      additions?.forEach((key) => {
+        if (facts.size < cap && !facts.has(key)) {
+          facts.add(key)
+          notify(key)
+        }
+      })
     },
     received(key: number, itemId: string) {
       const identity = facts.has(key) ? parseAgentJournalItemKey(itemId) : null
-      return identity?.provider === 'orca' && !heldTerminal(identity.clientMessageId)
+      return identity?.provider === 'orca' &&
+        (removals.has(key) || !heldTerminal(identity.clientMessageId))
         ? agent
         : undefined
     },
