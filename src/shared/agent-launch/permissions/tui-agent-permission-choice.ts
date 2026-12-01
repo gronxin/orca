@@ -36,6 +36,7 @@ const ASK_TUI_AGENT_ARGS: Partial<Record<TuiAgent, string>> = {
   claude: '--permission-mode default',
   'claude-agent-teams': '--permission-mode default',
   grok: '--permission-mode default',
+  doubao: '--permission-mode ask_always',
   codex: '-a on-request -s read-only -c approvals_reviewer=user'
 }
 

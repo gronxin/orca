@@ -160,6 +160,36 @@ export const dropdownClaude = defineFixture({
   interact: openDropdown
 })
 
+export const dropdownDoubao = defineFixture({
+  width: 460,
+  render: () => (
+    <HandOffField
+      entries={[
+        ENTRIES[0],
+        entry(
+          'doubao',
+          'Doubao CLI',
+          ['chat', 'terminal'],
+          [
+            model('9', 'Auto', CLAUDE_EFFORTS.slice(0, 3), {
+              isDefault: true,
+              defaultEffort: 'high'
+            }),
+            model('seed-lite-7b', '豆包 2.1 Lite', CLAUDE_EFFORTS.slice(0, 3), {
+              defaultEffort: 'high'
+            })
+          ]
+        )
+      ]}
+    />
+  ),
+  interact: async () => {
+    await openDropdown()
+    click('[role="tab"][aria-label="Doubao CLI"]')
+    await settle()
+  }
+})
+
 export const dropdownCodexMoreModels = defineFixture({
   width: 460,
   render: () => <HandOffField />,

@@ -81,6 +81,12 @@ export function primaryAgentCatalogEntries(): AgentCatalogEntry[] {
       homepageUrl: 'https://docs.trae.cn/cli_get-started-with-trae-cli'
     },
     {
+      id: 'doubao',
+      label: translate('auto.lib.agent.catalog.doubao_label', 'Doubao CLI'),
+      cmd: 'doubao',
+      homepageUrl: 'https://www.npmjs.com/package/@bytedance/doubao-cli'
+    },
+    {
       id: 'muse',
       label: translate('auto.lib.agent.catalog.muse_label', 'Muse'),
       cmd: 'muse',

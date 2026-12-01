@@ -4,6 +4,7 @@ import {
   skipsLinuxOrcaCliRename
 } from '../../cli/orca-cli-command-name'
 import type { TuiAgentConfig, TuiAgentConfigSource } from './tui-agent-config-types'
+import { DOUBAO_TERMINAL_CONFIG } from './doubao-terminal-config'
 
 function resolveTuiAgentConfig(source: TuiAgentConfigSource): TuiAgentConfig {
   return {
@@ -81,6 +82,7 @@ const TUI_AGENT_CONFIG_SOURCE: Record<TuiAgent, TuiAgentConfigSource> = {
     // Cobra’s -- stops subcommands and flags from consuming prompt text such as help/config/-….
     argvPromptSeparator: '--'
   },
+  doubao: DOUBAO_TERMINAL_CONFIG,
   opencode: {
     detectCmd: 'opencode',
     promptInjectionMode: 'flag-prompt',

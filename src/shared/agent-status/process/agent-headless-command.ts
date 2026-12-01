@@ -1,4 +1,5 @@
 import { isCodebuddyNonInteractiveCommand } from './codebuddy-headless-command'
+import { isDoubaoNonInteractiveCommand } from './doubao-headless-command'
 import { isQoderHeadlessCommand } from './qoder-headless-command'
 import { isAnteHeadlessOneShotCommand } from './ante-headless-command'
 import { isDshNonInteractiveCommand } from './dsh-launch-command'
@@ -17,6 +18,7 @@ const HEADLESS_ONE_SHOT_MATCHERS: Partial<
   'qoder-cn': isQoderHeadlessCommand,
   claude: isPrintModeHeadlessOneShotCommand,
   codebuddy: isCodebuddyNonInteractiveCommand,
+  doubao: isDoubaoNonInteractiveCommand,
   trae: isPrintModeHeadlessOneShotCommand,
   'prime-agent': isPrimeAgentHeadlessOneShotCommand,
   ante: isAnteHeadlessOneShotCommand,

@@ -8,7 +8,8 @@ export const AUTO_TUI_AGENT_ARGS: Partial<Record<TuiAgent, string>> = {
   'claude-agent-teams': '--permission-mode auto',
   codex: '--approve-for-me',
   // Why: Cursor's server classifier runs safe tool calls and asks for the rest; its ACP server has no such mode.
-  cursor: '--auto-review'
+  cursor: '--auto-review',
+  doubao: '--permission-mode ask_risky'
 }
 
 export const YOLO_TUI_AGENT_ARGS: Partial<Record<TuiAgent, string>> = {
@@ -44,6 +45,7 @@ export const YOLO_TUI_AGENT_ARGS: Partial<Record<TuiAgent, string>> = {
   devin: '--permission-mode bypass --respect-workspace-trust false',
   ante: '--yolo',
   trae: '--yolo',
+  doubao: '--dangerously-bypass-approvals-and-sandbox',
   droid: '--auto high'
 }
 
