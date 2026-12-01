@@ -6,8 +6,10 @@ import {
   listWslHistoryRootsAsync,
   PENDING_DELETE_DIR_NAME
 } from './terminal-history-paths'
-import { schedulePendingHistoryTreeRemovals } from './terminal-history-deletion'
-import { scheduleWorktreeHistoryTreeDeletionAsync } from './terminal-history-deletion-async'
+import {
+  schedulePendingHistoryTreeRemovals,
+  scheduleWorktreeHistoryTreeDeletion
+} from './terminal-history-deletion'
 import { readHistoryMetaAsync } from './terminal-history'
 import { resolveFishHistoryDir, sweepOrphanedFishHistoryFilesAsync } from './fish-history-session'
 import { hashWorktreeId } from './terminal-history-id'
@@ -96,7 +98,7 @@ async function gcScanEntry(
 
       result.orphaned++
       // Tombstone before async removal to avoid a recursive walk on the main thread.
-      if (await scheduleWorktreeHistoryTreeDeletionAsync(entryPath, root)) {
+      if (scheduleWorktreeHistoryTreeDeletion(entryPath, root)) {
         result.pruned++
         console.log(`[pty:history:gc] Pruned orphaned history: ${meta.worktreeId}`)
       }
@@ -255,7 +257,7 @@ async function pruneGoneWorktreeSessionFolders(
     }
     for (const { root, entryPath } of folders) {
       orphaned++
-      if (await scheduleWorktreeHistoryTreeDeletionAsync(entryPath, root)) {
+      if (scheduleWorktreeHistoryTreeDeletion(entryPath, root)) {
         pruned++
       }
     }

@@ -1,5 +1,5 @@
 import { lstatSync, readdirSync, rmSync } from 'node:fs'
-import { lstat, readdir, rm } from 'node:fs/promises'
+import { readdir } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { isAbsolute, join } from 'node:path'
 
@@ -63,20 +63,6 @@ export function deleteFishHistoryFile(session: string, dirs: Iterable<string>): 
   return removed
 }
 
-export async function deleteFishHistoryFileAsync(
-  session: string,
-  dirs: Iterable<string>
-): Promise<boolean> {
-  if (!isSafeFishHistorySession(session)) {
-    return false
-  }
-  let removed = false
-  for (const dir of new Set(dirs)) {
-    removed = (await removeHistoryFileAsync(join(dir, `${session}_history`))) || removed
-  }
-  return removed
-}
-
 /** Age guards protect post-snapshot workspaces; an empty live set may mean failed hydration. */
 export function sweepOrphanedFishHistoryFiles(
   liveWorktreeHashes: ReadonlySet<string>,
@@ -112,27 +98,7 @@ export function sweepOrphanedFishHistoryFiles(
   return removed
 }
 
-async function removeHistoryFileAsync(path: string): Promise<boolean> {
-  try {
-    if (!(await lstat(path)).isFile()) {
-      return false
-    }
-    await rm(path)
-    return true
-  } catch {
-    return false
-  }
-}
-
-async function isOlderThanAsync(path: string, minAgeMs: number, now: number): Promise<boolean> {
-  try {
-    return now - (await lstat(path)).mtimeMs >= minAgeMs
-  } catch {
-    return false
-  }
-}
-
-/** Async counterpart to sweepOrphanedFishHistoryFiles for timer-driven GC. */
+/** Async directory scan counterpart to sweepOrphanedFishHistoryFiles; orphan age check + unlink stays atomic. */
 export async function sweepOrphanedFishHistoryFilesAsync(
   liveWorktreeHashes: ReadonlySet<string>,
   dirs: Iterable<string>,
@@ -156,10 +122,10 @@ export async function sweepOrphanedFishHistoryFilesAsync(
         continue
       }
       const path = join(dir, entry)
-      if (minAgeMs > 0 && !(await isOlderThanAsync(path, minAgeMs, now))) {
+      if (minAgeMs > 0 && !isOlderThan(path, minAgeMs, now)) {
         continue
       }
-      if (await removeHistoryFileAsync(path)) {
+      if (removeHistoryFile(path)) {
         removed += 1
       }
     }
