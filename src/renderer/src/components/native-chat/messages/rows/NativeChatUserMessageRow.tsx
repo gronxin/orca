@@ -36,34 +36,34 @@ const USER_META_REVEAL =
 function UserMessageMeta({
   markdown,
   timestamp,
-  sending,
+  pending,
   itemId,
   sequence,
   rewind
 }: {
   markdown: string
   timestamp: number | null
-  sending: boolean | undefined
+  pending: boolean | undefined
   itemId: string
   sequence?: number
   rewind?: { itemId: string; surface: NativeChatRewindSurface }
 }): React.JSX.Element | null {
   const t = useTranslate()
-  const receivedBy = useStructuredProviderReceived(itemId, sending === undefined ? undefined : sequence)
-  const showDelivery = sending || !!receivedBy
-  if (!markdown && timestamp === null && !showDelivery && !rewind) {
+  const receivedBy = useStructuredProviderReceived(itemId, pending === undefined ? undefined : sequence)
+  const sending = pending || receivedBy !== undefined
+  if (!markdown && timestamp === null && !sending && !rewind) {
     return null
   }
   return (
     <div
       // Hover-only once sent, so find skips it; "Sending…" stays on screen and stays findable.
-      data-native-chat-find-skip={showDelivery ? undefined : true}
-      className={cn('flex select-none items-center gap-1', !showDelivery && USER_META_REVEAL)}
+      data-native-chat-find-skip={sending ? undefined : true}
+      className={cn('flex select-none items-center gap-1', !sending && USER_META_REVEAL)}
     >
       {markdown ? (
-        <NativeChatCopyButton text={markdown} className={showDelivery ? USER_META_REVEAL : undefined} />
+        <NativeChatCopyButton text={markdown} className={sending ? USER_META_REVEAL : undefined} />
       ) : null}
-      {showDelivery ? (
+      {sending ? (
         <span className="text-xs whitespace-nowrap text-chat-foreground-faint">
           {receivedBy
             ? t('components.native-chat.messageReceivedBy', 'Received by {{agent}}', {
@@ -74,7 +74,7 @@ function UserMessageMeta({
       ) : (
         <NativeChatMessageTimestamp timestamp={timestamp} focusable />
       )}
-      {rewind && !showDelivery ? (
+      {rewind && !sending ? (
         <NativeChatRewindAction itemId={rewind.itemId} rewind={rewind.surface} />
       ) : null}
     </div>
@@ -194,7 +194,7 @@ export function NativeChatUserMessageRow({
         <UserMessageMeta
           markdown={markdown}
           timestamp={message.timestamp}
-          sending={deliveryNotice?.sending}
+          pending={deliveryNotice?.sending}
           itemId={message.id}
           {...(message.journalPosition ? { sequence: message.journalPosition.sequence } : {})}
           {...(rewind ? { rewind: { itemId: message.id, surface: rewind } } : {})}
