@@ -190,7 +190,11 @@ export function createStructuredAgentSessionEventCoalescer(
   return {
     heldTerminal: (id) => {
       const submission = pending?.submissions.get(id)
-      return !!submission && submission.dispatchState !== 'pending' && !isAdmissionOnlyUnknown(submission)
+      return (
+        !!submission &&
+        submission.dispatchState !== 'pending' &&
+        !isAdmissionOnlyUnknown(submission)
+      )
     },
     push(event, before) {
       if (bypassCoalescing(event)) {

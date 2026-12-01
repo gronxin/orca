@@ -66,8 +66,11 @@ export function createReadOwnerTransport(
       clearProviderReceived: receipts.clear,
       providerReceived: (event) => {
         const state = getSnapshot().state
-        if (event.sessionId === sessionId && event.fence === state.fence &&
-          admitsAgentSessionBatch(state, event.batch.cursor)) {
+        if (
+          event.sessionId === sessionId &&
+          event.fence === state.fence &&
+          admitsAgentSessionBatch(state, event.batch.cursor)
+        ) {
           receipts.apply(event.providerReceived, event.hostNow === undefined ? 'live' : 'ordinary')
         }
       },

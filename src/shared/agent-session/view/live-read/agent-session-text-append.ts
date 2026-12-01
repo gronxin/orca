@@ -257,7 +257,10 @@ export function sendingTextAppends<R>(
     },
     holdsBase: send.holds
   }
-  return Object.assign((event: AgentSessionSubscribeEvent) => encoder.withPost(event, emit), encoder)
+  return Object.assign(
+    (event: AgentSessionSubscribeEvent) => encoder.withPost(event, emit),
+    encoder
+  )
 }
 
 /** Client side: whole items back from appends; null when an append does not start where this

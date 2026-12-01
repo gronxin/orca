@@ -23,7 +23,12 @@ export function createStructuredAgentSessionPublicationWiring(input: {
   return new StructuredAgentSessionConversations({
     observe: (id, journal, rows) => {
       const publication = rows?.publication
-      if (publication && (publication.resetPrompts || publication.promptDispatches?.length || publication.receipts.length)) {
+      if (
+        publication &&
+        (publication.resetPrompts ||
+          publication.promptDispatches?.length ||
+          publication.receipts.length)
+      ) {
         input.client().subscribers.providerReceipts.committed(id, publication, rows.cursor)
       }
       input.client().requestFailures.observe(id, journal, rows)

@@ -45,7 +45,10 @@ export function createStructuredProviderReceipts(
       removals.forEach((key) => facts.delete(key) && notify(key))
       removals.clear()
     },
-    apply(hint: AgentSessionProviderReceived | undefined, source: 'ordinary' | 'snapshot' | 'live' = 'live') {
+    apply(
+      hint: AgentSessionProviderReceived | undefined,
+      source: 'ordinary' | 'snapshot' | 'live' = 'live'
+    ) {
       if (!attached || !hint || !validProviderReceived(hint, cap)) {
         return
       }

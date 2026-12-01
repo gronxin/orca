@@ -49,7 +49,10 @@ function UserMessageMeta({
   rewind?: { itemId: string; surface: NativeChatRewindSurface }
 }): React.JSX.Element | null {
   const t = useTranslate()
-  const receivedBy = useStructuredProviderReceived(itemId, pending === undefined ? undefined : sequence)
+  const receivedBy = useStructuredProviderReceived(
+    itemId,
+    pending === undefined ? undefined : sequence
+  )
   const sending = pending || receivedBy !== undefined
   if (!markdown && timestamp === null && !sending && !rewind) {
     return null

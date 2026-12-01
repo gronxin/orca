@@ -119,9 +119,12 @@ export class AgentSessionProviderReceipts {
     const pending = subscriber.receiptReader?.removes
     if (event.type === 'snapshot') {
       const cursor = event.page.liveCursor ?? event.page.window.nextCursor
-      if (pending && [...pending.values()].some(
-        (position) => position.epoch === cursor.epoch && position.sequence > cursor.sequence
-      )) {
+      if (
+        pending &&
+        [...pending.values()].some(
+          (position) => position.epoch === cursor.epoch && position.sequence > cursor.sequence
+        )
+      ) {
         return
       }
       pending?.clear()

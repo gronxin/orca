@@ -116,9 +116,10 @@ export function createStructuredAgentSessionFrameHandler(
       return
     }
     frame.shouldStopCoalescedEvent = captureHistoryReadGuard()
-    const stageReceipt = event.type === 'batch' && event.providerReceived
-      ? () => args.providerReceived?.(event)
-      : undefined
+    const stageReceipt =
+      event.type === 'batch' && event.providerReceived
+        ? () => args.providerReceived?.(event)
+        : undefined
     coalescer.push(event, stageReceipt)
     if (event.type !== 'end' && event.currentRequests?.sessionId === args.sessionId) {
       requestReader.observe(event.currentRequests)
