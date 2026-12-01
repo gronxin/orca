@@ -9,6 +9,7 @@
 @import './terminal.css';
 @import './mobile-page.css';
 @import './text-shimmer.css';
+@import './encore.css';
 @import '../../../shared/styles/scrollbar-sleek.css';
 
 @font-face {
@@ -183,6 +184,8 @@
   --color-activity-bar-indicator: var(--tab-active-indicator, var(--foreground));
   /* The theme's accent where one is set (link color); the built-in note blue otherwise. */
   --color-theme-accent: var(--text-link, var(--callout-note));
+  --color-encore-stage-pink: var(--encore-stage-pink);
+  --color-encore-stage-violet: var(--encore-stage-violet);
   --color-git-graph-ref: var(--git-graph-ref);
   --color-git-graph-remote-ref: var(--git-graph-remote-ref);
   --color-git-graph-base-ref: var(--git-graph-base-ref);
@@ -208,6 +211,15 @@
 @property --workspace-sidebar-live-width {
   syntax: '*';
   inherits: false;
+}
+
+:root,
+.dark {
+  --encore-stage-pink: #ff63b2;
+  --encore-stage-violet: #a67bff;
+  --encore-chrome-highlight: #fae6ff;
+  --encore-chrome-mid: #95849e;
+  --encore-chrome-low: #45314f;
 }
 
 :root {

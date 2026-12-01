@@ -111,6 +111,7 @@ export function applyDocumentTheme(
 
 type PluginThemeRoot = {
   style: Pick<CSSStyleDeclaration, 'setProperty' | 'removeProperty'>
+  dataset?: DOMStringMap
 }
 
 export type CachedPluginAppTheme = {
@@ -174,12 +175,15 @@ function withFloatingSurfaces(tokens: Record<string, string>): Record<string, st
 
 /** Paints tokens that stay readable over this mode's built-ins; returns what was painted. */
 function paintPluginTokens(
-  { tokens, base }: Pick<CachedPluginAppTheme, 'tokens' | 'base'>,
+  { id, tokens, base }: Pick<CachedPluginAppTheme, 'id' | 'tokens' | 'base'>,
   options: PluginThemePaintOptions
 ): Record<string, string> {
   const root = options.root ?? document.documentElement
   // Why clear first: built-ins must be read without the previous theme's overrides.
   setPluginTokens(root, {})
+  if (root.dataset) {
+    delete root.dataset.appTheme
+  }
   const builtIns = (options.builtIns ?? documentBuiltIns)()
   const probe = options.probe ?? browserColorProbe
   const safe = safePluginThemeTokens(tokens, base, builtIns, probe)
@@ -189,6 +193,9 @@ function paintPluginTokens(
     [CHAT_SELECTION_MIX_TOKEN]: `${chatSelectionMix(safe, base, builtIns, probe)}%`,
     ...noticeSurfaceTokens(safe, base, builtIns, probe)
   })
+  if (root.dataset) {
+    root.dataset.appTheme = id
+  }
   return safe
 }
 
@@ -212,7 +219,11 @@ export function applyPluginAppTheme(
 ): Record<string, string> {
   const storage = options.storage === undefined ? globalThis.localStorage : options.storage
   if (!theme) {
-    setPluginTokens(options.root ?? document.documentElement, {})
+    const root = options.root ?? document.documentElement
+    setPluginTokens(root, {})
+    if (root.dataset) {
+      delete root.dataset.appTheme
+    }
     writeCache(storage, null)
     return {}
   }

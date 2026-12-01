@@ -23962,6 +23962,7 @@
       }
     },
     "sidebar": {
+      "encoreSignature": "ENCORE / 安可",
       "ForgetSshWorkspaceDialog": {
         "removeFromOrcaTitle": "Remove {{name}} from Orca?",
         "ghostHostLine": "{{host}} is no longer a saved host. Its files stay on it.",

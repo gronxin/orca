@@ -1,0 +1,27 @@
+{
+  "manifestVersion": 2,
+  "id": "encore",
+  "name": "Encore · 安可",
+  "version": "0.1.0",
+  "description": "Chrome, pink neon and violet stage lighting for Orca, with a matching terminal palette.",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "execution": "data",
+  "contributes": {
+    "themes": [
+      {
+        "id": "encore-dark",
+        "title": "Encore · 安可",
+        "path": "themes/dark.json"
+      }
+    ],
+    "terminalThemes": [
+      {
+        "id": "encore-terminal",
+        "title": "Encore · 安可",
+        "path": "themes/terminal.json"
+      }
+    ]
+  }
+}

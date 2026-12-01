@@ -1,0 +1,176 @@
+.encore-sidebar-signature {
+  display: none;
+}
+
+/* The limit keeps host-owned consent surfaces free of decorative finishes. */
+@scope (:root.dark[data-app-theme$='.encore/encore-dark']) to (.plugin-security-chrome) {
+  .app-layout {
+    outline: 1px solid var(--encore-chrome-mid);
+    outline-offset: -1px;
+  }
+
+  :scope .titlebar,
+  :scope .titlebar-left,
+  :scope .right-sidebar-header-drag {
+    background-image: linear-gradient(
+      180deg,
+      var(--encore-chrome-highlight) 0%,
+      var(--encore-chrome-mid) 5%,
+      var(--encore-chrome-low) 15%,
+      var(--card) 42%,
+      var(--background) 50%,
+      var(--encore-chrome-low) 90%,
+      var(--text-link) 100%
+    );
+  }
+
+  .titlebar-logo {
+    opacity: 1;
+    filter: drop-shadow(0 0 3px var(--encore-stage-pink));
+  }
+
+  [data-sidebar-content-shell] {
+    background-image:
+      radial-gradient(
+        ellipse at 0% 35%,
+        color-mix(in srgb, var(--encore-stage-pink) 14%, transparent),
+        transparent 65%
+      ),
+      radial-gradient(
+        ellipse at 100% 100%,
+        color-mix(in srgb, var(--encore-stage-violet) 12%, transparent),
+        transparent 60%
+      ),
+      repeating-linear-gradient(
+        125deg,
+        transparent 0 6px,
+        color-mix(in srgb, var(--worktree-sidebar-foreground) 2%, transparent) 6px 7px
+      );
+    border-inline-end: 1px solid var(--worktree-sidebar-border);
+  }
+
+  :scope [data-worktree-family-segment='primary'],
+  :scope [data-worktree-card-surface][data-worktree-card-active='primary'] {
+    background-image: linear-gradient(
+      115deg,
+      color-mix(in srgb, var(--encore-stage-pink) 16%, var(--worktree-sidebar-active)),
+      var(--worktree-sidebar-active) 55%,
+      color-mix(in srgb, var(--encore-stage-violet) 16%, var(--worktree-sidebar-active))
+    );
+    border-inline-start-color: var(--text-link);
+  }
+
+  .native-chat-composer-card {
+    background-image: linear-gradient(
+      115deg,
+      color-mix(in srgb, var(--encore-stage-pink) 7%, transparent),
+      color-mix(in srgb, var(--encore-stage-violet) 7%, transparent)
+    );
+    border-color: color-mix(in srgb, var(--text-link) 60%, var(--chat-composer-border));
+    border-top-color: color-mix(in srgb, var(--text-link) 80%, var(--chat-composer-border));
+  }
+
+  [data-native-chat-root] {
+    background-image:
+      radial-gradient(
+        ellipse at 0% 0%,
+        color-mix(in srgb, var(--encore-stage-pink) 5%, transparent),
+        transparent 45%
+      ),
+      radial-gradient(
+        ellipse at 100% 0%,
+        color-mix(in srgb, var(--encore-stage-violet) 6%, transparent),
+        transparent 50%
+      );
+  }
+
+  .encore-sidebar-signature {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing) * 2);
+    padding: calc(var(--spacing) * 4);
+    pointer-events: none;
+    background:
+      conic-gradient(
+        from 157deg at 17% 0%,
+        transparent 0deg,
+        color-mix(in srgb, var(--encore-stage-pink) 20%, transparent) 7deg,
+        transparent 15deg 360deg
+      ),
+      conic-gradient(
+        from 188deg at 85% 0%,
+        transparent 0deg,
+        color-mix(in srgb, var(--encore-stage-violet) 25%, transparent) 10deg,
+        transparent 19deg 360deg
+      ),
+      radial-gradient(
+        ellipse at 50% 100%,
+        color-mix(in srgb, var(--encore-stage-pink) 20%, transparent),
+        transparent 75%
+      );
+  }
+
+  .encore-sidebar-wordmark {
+    width: fit-content;
+    color: transparent;
+    background: linear-gradient(
+      var(--encore-chrome-highlight) 10%,
+      var(--encore-chrome-mid) 35%,
+      var(--encore-chrome-low) 48%,
+      var(--encore-chrome-highlight) 51%,
+      var(--text-link) 80%,
+      var(--encore-chrome-mid)
+    );
+    background-clip: text;
+  }
+
+  .encore-sidebar-spectrum {
+    color: var(--encore-stage-pink);
+    width: min(100%, calc(var(--spacing) * 45));
+    height: auto;
+  }
+
+  .encore-spectrum-violet {
+    fill: var(--encore-stage-violet);
+  }
+
+  .encore-spectrum-slits {
+    stroke: var(--worktree-sidebar);
+  }
+}
+
+@scope (:root.dark[data-app-theme$='.encore/encore-dark'][data-reduce-effects]) to (.plugin-security-chrome) {
+  :scope .titlebar,
+  :scope .titlebar-left,
+  :scope .right-sidebar-header-drag,
+  :scope [data-sidebar-content-shell],
+  :scope [data-worktree-family-segment='primary'],
+  :scope [data-worktree-card-surface][data-worktree-card-active='primary'],
+  :scope .native-chat-composer-card {
+    background-image: none;
+  }
+
+  [data-native-chat-root] {
+    background-image: none;
+  }
+
+  .app-layout {
+    outline: none;
+  }
+
+  .titlebar-logo {
+    filter: none;
+  }
+
+  .encore-sidebar-signature {
+    display: none;
+  }
+}
+
+@media (max-height: 600px) {
+  @scope (:root.dark[data-app-theme$='.encore/encore-dark']) to (.plugin-security-chrome) {
+    .encore-sidebar-signature {
+      display: none;
+    }
+  }
+}
