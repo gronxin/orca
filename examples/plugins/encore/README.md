@@ -4,7 +4,8 @@ A dark Orca theme with pink neon, violet stage lighting, and a matching terminal
 This checkout adds the theme's chrome finish and decorative sidebar spectrum; older Orca builds
 can use the palette but will not draw those finishes. Text sizes, keyboard controls, and
 host-owned security surfaces retain Orca's standard behavior. Reduce visual effects removes
-the finishes and spectrum while keeping the palette. The spectrum is decorative and static.
+the finishes and spectrum while keeping the palette. The decorative spectrum pulses at staggered
+rates; Reduce motion keeps it still. It does not listen to audio or represent actual activity.
 
 Install from this checkout:
 
