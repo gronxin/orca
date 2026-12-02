@@ -56,9 +56,11 @@ export function resolveTitleDerivedPaneAgent(args: {
   launchAgentType: AgentType | null
   foreground: TitleDerivedPaneForeground | undefined
 }): AgentType | null {
-  // Launch records lack run IDs; exit titles must override stale process reads after reattach.
+  // Doubao leaves the shell title unchanged; only confirmed shell return retires its process identity.
   const processAgent =
-    args.foreground?.agentEvidence !== 'process-read' || titleRetiresProcessRead(args)
+    args.foreground?.agentEvidence !== 'process-read' ||
+    args.foreground.shellForeground ||
+    (args.foreground.agent !== 'doubao' && titleRetiresProcessRead(args))
       ? null
       : args.foreground.agent
   // Why: OMP's nested pi process must not take an OMP-launched pane from its owner.
